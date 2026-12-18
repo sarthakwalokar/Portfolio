@@ -1,0 +1,64 @@
+.footer-section {
+  padding-top: 32px;
+  padding-bottom: 36px;
+  overflow: hidden;
+}
+
+.footer-marquee-outer {
+  width: 100%;
+  overflow: hidden;
+  padding-block: 24px 36px;
+}
+
+.footer-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  width: max-content;
+  animation: marquee-scroll 44s linear infinite;
+}
+
+.footer-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 32px;
+  white-space: nowrap;
+}
+
+.footer-marquee-name {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8vw, 110px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: rgba(245, 245, 247, 0.14);
+}
+
+.footer-marquee-role {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(56px, 8vw, 110px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 245, 247, 0.25);
+}
+
+.footer-bottom-bar {
+  border-top: 1px solid var(--hairline-border);
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.footer-back-top {
+  padding: 10px 18px;
+  font-size: 13px;
+}
