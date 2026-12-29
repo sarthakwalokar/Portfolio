@@ -35,25 +35,6 @@ export interface ProjectItem {
   }[];
 }
 
-export const HERO_PORTRAIT = "/hero-portrait.jpg";
-
-export const TRUSTED_COMPANIES = [
-  "Lumen",
-  "Orbit",
-  "Halcyon",
-  "Northwind",
-  "Vertex",
-  "Polaris",
-  "Kinetic",
-  "Monarch",
-  "Atlas",
-  "Nimbus",
-  "Quartz",
-  "Helix",
-  "Pulse",
-  "Cascade",
-];
-
 export const PROJECTS: ProjectItem[] = [
   {
     slug: "bizflow",
@@ -231,7 +212,7 @@ export const ABOUT_STATS: {
   { value: "4+", label: "Projects Built", color: "#8b7cff" },
   { value: "5+", label: "Technologies", color: "#5ee7ff" },
   {
-    value: "9.37",
+    value: "9.51",
     label: "CGPA · BCA",
     sublabel: "G H Raisoni SkillTech University",
     color: "#ff6bb5",
@@ -307,10 +288,10 @@ export const EXPERIENCES = [
     role: "Bachelor of Computer Applications",
     current: false,
     companyLine: "BCA · G H Raisoni SkillTech University",
-    description: "CGPA: 9.37",
+    description: "CGPA: 9.51",
     tags: ["BCA", "Computer Applications"],
     period: "EDUCATION",
-    duration: "9.37 CGPA",
+    duration: "9.51 CGPA",
   },
   {
     monogram: "J",
@@ -355,57 +336,6 @@ export const EXPERIENCES = [
     tags: ["Java", "DSA", "Spring Boot", "Problem Solving"],
     period: "CURRENT",
     duration: "Ongoing",
-  },
-];
-
-export const TESTIMONIALS = [
-  {
-    quote:
-      "“Arvent turned a cluttered product into something our patients actually enjoy opening. Engagement jumped within weeks of launch.”",
-    name: "Mei Tanaka",
-    role: "Head of Product, Vitalora",
-    avatar:
-      "https://framerusercontent.com/images/XaVZbLMy3hTXqy3jk8Grjf2HKc.jpg?width=400&height=400",
-  },
-  {
-    quote:
-      "“Rare mix of strategic thinking and obsessive craft. Arvent asked the questions nobody else did, and the work was better for it.”",
-    name: "Jonas Weber",
-    role: "CEO, Aurelia",
-    avatar:
-      "https://framerusercontent.com/images/s88BUj0WyEFZ0fL1cigTW6ETzcs.jpg?width=400&height=406",
-  },
-  {
-    quote:
-      "“Our design system finally feels like one product. Six teams, one language. Arvent made the rollout painless.”",
-    name: "Priya Raman",
-    role: "Design Director, Forma",
-    avatar:
-      "https://framerusercontent.com/images/sRlDdH9kCSiZebEach0FtBpuc.jpg?width=400&height=420",
-  },
-  {
-    quote:
-      "“Working with Arvent felt like hiring a design lead and a product strategist in one. Our roadmap got sharper overnight.”",
-    name: "Daniel Kim",
-    role: "VP Product, Wayfarer",
-    avatar:
-      "https://framerusercontent.com/images/7lZMOGsS7WhC57Omz2lm2z2ObIc.jpg?width=400&height=400",
-  },
-  {
-    quote:
-      "“The Nooma booking flow is still the first thing guests compliment. Calm, precise and unmistakably ours.”",
-    name: "Yuki Sato",
-    role: "Founder, Nooma",
-    avatar:
-      "https://framerusercontent.com/images/7G7dTDKXDkTuSk2nPYwk6bsphk.jpg?width=400&height=400",
-  },
-  {
-    quote:
-      "“Monograph went from idea to 12k teams on the back of a product people genuinely love using every day.”",
-    name: "Tomás Rivera",
-    role: "Co-founder, Monograph",
-    avatar:
-      "https://framerusercontent.com/images/wSlMUg6fQrCk5Hk819YLcw8uyuo.jpg?width=400&height=414",
   },
 ];
 

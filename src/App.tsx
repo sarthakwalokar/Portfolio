@@ -2,12 +2,12 @@ import React, { useEffect, useState } from "react";
 import { PROJECTS } from "./data/portfolioData";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
+import { Mindset } from "./components/Mindset";
 import { SelectedWork } from "./components/SelectedWork";
 import { AboutMe } from "./components/AboutMe";
 import { Services } from "./components/Services";
 import { Process } from "./components/Process";
 import { Experience } from "./components/Experience";
-import { Photography } from "./components/Photography";
 import { Tools } from "./components/Tools";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
@@ -32,60 +32,6 @@ export const App: React.FC = () => {
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, []);
-
-  // Deter right-click, copying, dragging, and inspection shortcuts
-  useEffect(() => {
-    const isEditable = (target: EventTarget | null) =>
-      target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
-
-    const handleContextMenu = (e: MouseEvent) => {
-      e.preventDefault();
-    };
-
-    const handleCopyOrCut = (e: ClipboardEvent) => {
-      if (!isEditable(e.target)) {
-        e.preventDefault();
-      }
-    };
-
-    const handleDragStart = (e: DragEvent) => {
-      e.preventDefault();
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const key = e.key.toLowerCase();
-      const ctrlOrCmd = e.ctrlKey || e.metaKey;
-
-      // Block F12 and DevTools / View-Source / Save shortcuts
-      if (
-        e.key === "F12" ||
-        (ctrlOrCmd && e.shiftKey && ["i", "j", "c", "k"].includes(key)) ||
-        (ctrlOrCmd && ["u", "s"].includes(key))
-      ) {
-        e.preventDefault();
-        return;
-      }
-
-      // Block copy / cut / select-all outside form inputs
-      if (ctrlOrCmd && ["c", "x", "a"].includes(key) && !isEditable(e.target)) {
-        e.preventDefault();
-      }
-    };
-
-    document.addEventListener("contextmenu", handleContextMenu);
-    document.addEventListener("copy", handleCopyOrCut);
-    document.addEventListener("cut", handleCopyOrCut);
-    document.addEventListener("dragstart", handleDragStart);
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("contextmenu", handleContextMenu);
-      document.removeEventListener("copy", handleCopyOrCut);
-      document.removeEventListener("cut", handleCopyOrCut);
-      document.removeEventListener("dragstart", handleDragStart);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
   }, []);
 
   // Scroll-spy for active navbar section on home page
@@ -170,12 +116,12 @@ export const App: React.FC = () => {
         ) : (
           <main>
             <Hero onNavigate={navigateToSection} />
+            <Mindset />
             <SelectedWork onSelectProject={openProject} />
             <AboutMe />
             <Services />
             <Process />
             <Experience />
-            <Photography />
             <Tools />
             <Contact />
           </main>

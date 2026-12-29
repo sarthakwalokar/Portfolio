@@ -10,6 +10,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   background-color: var(--bg-base);
   color: var(--text-primary);
   font-family: var(--font-body);
@@ -18,29 +19,18 @@ html {
   overflow-x: hidden;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background-color: var(--bg-base);
   color: var(--text-primary);
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-
-input,
-textarea {
-  -webkit-user-select: text;
-  -moz-user-select: text;
-  -ms-user-select: text;
-  user-select: text;
-}
-
-img {
-  -webkit-user-drag: none;
-  user-drag: none;
 }
 
 ::selection {
@@ -280,4 +270,120 @@ img {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Print View Support */
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+
+@media print {
+  :root {
+    --bg-base: #ffffff;
+    --glass-surface: #f8f9fb;
+    --glass-surface-hover: #f1f3f6;
+    --glass-border: #d4d8e0;
+    --strong-border: #9ca3af;
+    --hairline-border: #e5e7eb;
+    --text-primary: #111827;
+    --text-secondary: #374151;
+    --text-muted: #6b7280;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide decorative backgrounds, preloader, navbar, and interactive-only controls */
+  .ambient-bg,
+  .ambient-orb,
+  .preloader,
+  .navbar,
+  header,
+  .hero-actions,
+  form,
+  button,
+  .pill-btn {
+    display: none !important;
+  }
+
+  /* Ensure scroll-triggered / animated sections are always visible in print */
+  section,
+  section * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  section {
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #111827 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p,
+  li,
+  span {
+    color: inherit;
+  }
+
+  /* Flatten glassmorphism cards into clean bordered print cards */
+  .availability-pill,
+  .project-card,
+  .service-card,
+  .process-card,
+  .exp-item,
+  .tool-pill,
+  .contact-card,
+  .glass-card,
+  article {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-color: #d4d8e0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Stop marquee scrolling and wrap items cleanly */
+  .marquee-track {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+
+  img {
+    max-width: 100% !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #111827 !important;
+    text-decoration: underline;
+  }
 }
